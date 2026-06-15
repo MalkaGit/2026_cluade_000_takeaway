@@ -1,0 +1,444 @@
+*next session: diffenet envirnments, docker (project structure) + mono repo
+
+====================
+Claude in general
+====================
+	A. Claude permission modes 
+		ask before edit		- require your permission before editing any file
+		edit automatically	- calude will automatically edit selected secion or file
+		auto mode		- cluade will automatically choose the best permission mode for each task
+
+	B. Claude Session - see below
+	C. Session Context window - see below (+/compact)
+
+
+
+=============================================
+Product.0  Learn Existing product
+==============================================
+1. how to run it
+2. play around with screens
+3. unserstand epic (goal), 
+   optional: features of epic
+   user stories of epic 
+   flow for user story (success, warinng, error,edge cass - other if ..)
+   test for user story 
+   
+=================================================
+Product.1 Product: comes with idea 
+=================================================
+	***idea*** about new app \ new feature
+
+
+
+=====================================================================
+Product.2 Product: planning (user soties of the) product (Reine step)
+=====================================================================
+
+1. Define Next epic (=idea = goal)
+2. optional: break epic in feature(s)-optional 
+3. break feature (or epic) into user stories 
+
+
+Note: normally it is done iteratively, epic by epic
+
+Note: to close terminology
+     
+	product is set of epics (epic is idea \ goal)
+	option1: each epic is split to user stories 
+	option2: each epic is split into features, each feature is split into user stories
+
+	user story has flow (flow chart). 
+	user story has test cases: happy path, error path, warning path - eg, validation, edge cases
+	Note: user story is small enough that qa can test it, one developer can finish it etc
+ 
+	
+Note: Product can consult ai on this step - see what we did for feature
+	*** option1: simple app (or epic) 	no need for this step
+	*** option2: if i dont have a clue  	sharpen the idea (epic)                ***
+	*** option3: if i have a clue:   	the goal is to ... what do you think ? ***
+
+
+
+
+
+
+
+
+
+
+====================================================================
+Product.3 Product: Plan Product milestones (Regine step) 
+=====================================================================
+goal:	the order the epics will be implemented 
+	for efficiency, we work incrementally and  choose only the content of the next milestone
+	
+
+1. can skip the step if product is simple
+2. As next step we should take first the features that bring more value (yet simple)
+   
+
+
+=====================================================================================
+Product.4: pick feature->pick user story to implement and assign to developer (Pinhas step)
+=====================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=====================================================================================
+developer gudelines
+=====================================================================================
+Requirements and plans are expected to evolve during implementation.
+
+Do not wait for perfect requirements before starting implementation.
+
+=====================================================================================
+Developer.1: Existing state: run product and learn it
+=====================================================================================
+	A =>open project
+			if project does not exist create it (eg, next Js)
+			option1A need repository.	  create repo on hithub (with ignote etc), clone it
+			option1B no need for repository   just work locally
+
+			if project exists
+			option1A clone and open projct
+			option1B open existing project without clone - see meeting 1  (usefull if it some public project i dont trust)
+
+	B. => make sure you have proper claude folders (Regine step)
+
+	C. => open new session,  got to calude code tab and prompt: /init
+	   what it does ? opening session starts new context
+	   what it does   /init is claude built in command that creates claude.md if needed . 
+	   each time w submit prompt from the session, all the context is sent to llm (=>slow and expensive as context grow)
+
+	D. open new session,  got to calude code tab   /init and prompt:
+	    => please review project in eli5  (explain me like i am 5 years old)
+	       
+            what it does ? P: it gets context on project
+
+	   => read the explanation
+
+	E.  open new session,  got to calude code tab   /init and prompt:
+	   => please run the app
+
+	F. => P: paly around with app  to get to know screens
+
+	    Note: different enviorments
+	
+
+=====================================================================================
+Developer.1: pick user story to implement 
+=====================================================================================
+
+
+=====================================================================================
+Developer.2: user story requirements                       (Pinhas)   => <user-story>.ux-flow.md
+
+	     Note: could be some backend api
+=====================================================================================
+
+goal:		plan the UX flow of the user story (Pinhas step) 
+input:		idea (goal) about the user story. 	optionally -  UX flow  from product.
+		existing code                          (if it is preplexty , i can give it the url of the code)
+output: 	will be created automatically by ai in this step
+		md file  for the user story called <user-story>.requirements.md . Holds the UX flow (chart) of the user story (example is always good) 
+		eg, open app, login, hit on to start calculator, clicks go buton , system dispay + level 1 excecise
+														
+		including : input, validation, success, warning, error notifications
+		that file file will be input for plan mode (planning feature flow and architecture)
+
+note		you can consult with claude (has access to code) or with perplexity (giving it url of your repository)				
+	
+processing: 	
+		=> start new session for the user story. claude code => /init => chat mode
+
+		
+			
+	
+	option1 P: consult  with preplexity about the feature                        
+		   Note: you get good results working with preplexity because it automatically selects the most appropriate llm
+
+ 
+		   =>=>i have code url 
+                   =>i want to plan user story for XXX. 
+		   => i want to consult. i want to plan user story for XXX. sharpened idea:   what should the ux flow should be like
+		   => i want to consult. give me an idea: how can i improve retention ?
+		   => i want to consult. i have an idea : xxx. what do you think ?
+		   => ask perplexity to save it as md (that we will give as input to cluade plan mode)
+		   =>=> please save it as md file in  docs/05-features/<feature-folder>/ called <user-story>.ux-flow.md
+		 example:
+			   	
+		 	i want to consult. do not chnage anything for now.
+                        today search mange to find artist by explicit name.
+                        i want search to work by partial words (eg, Queen will work will find by searcing "ee")
+                        ***Please help me to sharpen the idea***
+
+	option3 A: in notepad with yourself or with peer
+	option4:   we already get if from product team
+
+
+ 
+				
+=====================================================================================
+Developer.3: user story plan (implementation + test)                      (Pinhas) =><user-story>-plan.md,  <feature>.test-plan.md 
+=====================================================================================
+		        
+
+input:		existing code 		(=> existing architecture and technologies)
+		user story requirements (from previous step)
+		optionally: architecture (from project or prompt or let in be decided in this step by ai)
+
+output:(regine) will be created automatically for this feature by this step
+		
+		
+
+		user-story>-plan.md
+		1. flow (chart) of the user story    (file will be used as input to plan mode)
+
+		2. identified risks:
+				- performace buttleneck (cpu, memory, db etc)
+				-new technology requiring deploying new infrastructure (and learning its api)
+				-integration with external api
+				-integration with other team (timeline)
+				-reusing some internal dll that night change 
+		3. decisions
+			optional: will it work sync\asyc - alternatives and decision
+				  eg, xxxx can be sync or async. for this step we decided XXX because (eg, track played  - not to load db)
+	
+			optional: async technology decision
+			  	  db + pooling worker , rabbit mq\ kafka + worker, AWS SQS + lamda etc
+
+			optional: complex logic alternatives and decision:
+		-		  option1, option2, etc. goal is to keep things simple . for now, we choose ... 
+		
+			optional flexibility (only if really needed): 
+				-eg, switching llm provider
+				-eg, switching cloud provider
+				-eg, adding new type of (erp provider, vending machine lcd etc)
+			
+
+
+		4. architecture 
+			e2e technology:		eg, playwright
+			component test fw:	eg, vit
+			persistence type 	(file, db type, cache etc)
+			backend techonology  	(eg, node, next js)
+			frontend technology	(eg, react, next.js)
+			async - if used		db tasks + pooling worker, message queue (kafka,rabbit mq) + consumer, cloud (SQS + lamda) 
+			cache - if used
+			backend micro services and how the communicate
+			llm provider:		should be sutchable - eg, grok , ollama, etc
+			payment provider:	if needed
+		
+
+
+		5. sanity manual test plan    (success, progress, warinng, error, edge congition)
+
+		
+		 <feature>.test-plan.md 
+
+		1. automated end to end tests 
+		2. component tests plan
+
+
+
+
+
+when to do it ?
+	if this user story triggers  large architecture change   (eg, move to docker+ECS form EC2, touch db, add new type of db-eg, elastic)
+	if the flow of this user story  is not fully defined yet (eg, save artist name in my-sql and elastic, search in es, get id, read my-sql)
+			
+	
+
+
+
+=> steps
+	1. start new session for the user story in needed  + \init (init update clude.md)
+		normally, session per feature 
+		each feature has its own context
+		as we open new session, it gets new context
+		Note: new session=> new context 
+
+	2. move to plan mode  
+
+	3. take feature requirement (we had in claude chat mode or md crated by perplexity) 
+
+	4.  in plan mode:
+		option1:Pinhas
+			given this feature (regine: requirement)
+			please create a plan for this feature implementation.
+			spin up as many sub agents as you need.
+			make sure the implementation contains implementation and e2e testing .
+			use this folder to find skill for each sub agent C:\dev\repos\node\2026Spotift2\.claude\skills 
+			==>please save it in  docs/05-features/<feature-folder>/  <user-story>-plan.md  <feature>.test-plan.md 
+                          (Regine: by template we defined as output and any other data you want to add)
+			Regine:
+			targeted #users \ throughput \ db size is ... 
+				keep it simple
+				no need for premature optimization or over engineering   
+				no need to use heavy technology\design patterns to support future requirements  (eg, load, extenting new type of erp )
+                                
+			Amos:  do not assume anything, if something is missing, conflicts, ask me.
+			     (Regine note: asking it to split work to sub agent)
+			(Regine note: general it assign each agent a prompt. We sharpen it by telling it to use skills)
+
+	
+            option2 - Regine: bad - split by this
+				static ui
+				dynamic ui (work with mock server)
+				backend api
+				integration
+				e2e test (eg, playwright)
+	
+	   
+
+
+==================================================================
+Developer 4. review the plan created by claude 
+=================================================================
+		normally we skip it since it is faster to see result and test before .
+                (Pinhas) do if we change db \ update file that are not trackable by git
+                         if i dont like result, plan changes ... so at least i did not spend time readingit it 
+			Normally skip unless  it updates files that are stored in git
+                      (it does changes and i wont be able to see it)
+            		  db chges , or external services or anything that updates files that are stored in git
+		
+		Amos (does) 
+	
+
+=================================
+Developer.5 feature implementation phase
+===============================
+	0. using same cluade session
+	1. move to "edit autoamtically" mode (if ask before edit it will always ask)
+	2. calude code: please create new branch for the feature call it temp-smart-search
+	3. pleas save plan as md file under new .plans folder and start implementation
+
+
+
+===============================
+Developer.6 feature tests
+===============================
+
+1. 	claude code: please run e2e tests 
+	*sometimes: make sure docker desktop is up
+
+
+2. 	ran manual ***sanity*** end to end test of success path 
+	otionally, error path (eg, see wariing, error notification)
+	optionaly, edge condition
+	 end to end
+	
+
+
+===============================
+Developer.7 optional: compact session (if the feature)
+===============================
+
+/compact - optioally
+	check the session usage
+	if it reaches at least 60%, run /compact.
+	exapmple: /compact  we already have approved the plan, you can leave out the requirements
+
+	Background:
+		we start session per feature.
+		each session has context. 
+		as times goes by , context grows
+		result:
+			every request to llm, it sens all the context to the llm
+			thus, as context grows, we pay more tokens per request
+		when context reaches 60%, the quality of the results degrades
+			 it starts loosing data from the beginning	
+		when it reaches 100% , it does auto compact - miminze context, losing data, 
+	
+	
+	idealy:   start new session each time
+	solution: trigger compact manually 
+		   manuall conpact advantage - i get to choose the data being in the new context
+			(Eg, ignore plan,  anything that relevant
+	when /compact ? after implementation (if i need to continue with feature)
+	
+	       	
+===============================
+Developer.8 feature bug fixes with 
+===============================
+if we have bug ...
+	/debug <built in  belongs to calude -explain some bug - user experience>
+	=> it will run the build in command and report
+	   it will find cause and fix (does not coomit)
+	   maybe it will add end to end test \ fix existing test
+
+
+===============================
+Developer.9 feature simplification
+===============================
+/simplify	**sometimes** we do that step  (pihas: rarrarlyelit)
+		ask it to simplify code
+		it is important if we want to read the code
+
+
+
+if simplified, run e2e again
+
+
+
+===============================
+Developer.10 feature review
+===============================
+commit and push
+
+/review - buit in command of claude 
+	switch to your branch, pull it, run form claude /reivew 
+	=> as result,  web app, runs code on chrome, it runs test plan
+	it decides what to run 
+	if it failed it will revert the pr
+
+
+
+===============================
+Developer.11 tests on feature branch after push
+===============================
+
+0. lint
+1. manual
+2. automated 
+
+
+=======================================
+Developer .12 Regine: user story documentation & commit and push to branch
+======================================
+Before PR:
+- ask AI to update feature docs
+- remove stale assumptions
+- summarize actual implementation
+- update architecture if needed
+- update tests and decisions if reality changed
+
+
+
+=================================================
+Developer.13 feature PR (regine - ask can i do it after review
+=================================================
+create  PR
+
+
+===============================
+Developer.14 approve PR & feature sanity manual test on main
+===============================
+
+
+
+
